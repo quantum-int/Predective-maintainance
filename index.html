@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Predictive Maintenance System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1>AI-Powered Predictive Maintenance System</h1>
+                        <p>Real-time Equipment Monitoring & Failure Prediction</p>
+                    </div>
+                    <div class="header-controls">
+                        <select id="timeRange" class="form-control time-selector">
+                            <option value="24h">Last 24 Hours</option>
+                            <option value="7d" selected>Last 7 Days</option>
+                            <option value="30d">Last 30 Days</option>
+                        </select>
+                        <select id="machineFilter" class="form-control machine-filter">
+                            <option value="all" selected>All Machines</option>
+                            <option value="Turbine-01">Turbine-01</option>
+                            <option value="Turbine-02">Turbine-02</option>
+                            <option value="Turbine-03">Turbine-03</option>
+                            <option value="Turbine-04">Turbine-04</option>
+                            <option value="Turbine-05">Turbine-05</option>
+                        </select>
+                        <button id="refreshBtn" class="btn btn--primary">
+                            <span class="refresh-icon">⟲</span> Refresh
+                        </button>
+                        <button id="exportBtn" class="btn btn--outline">Export Data</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Metrics Cards -->
+        <section class="metrics-section">
+            <div class="container">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">🏭</div>
+                        <div class="metric-content">
+                            <h3 id="totalMachines">5</h3>
+                            <p>Total Machines</p>
+                        </div>
+                    </div>
+                    <div class="metric-card alert-card">
+                        <div class="metric-icon">⚠️</div>
+                        <div class="metric-content">
+                            <h3 id="activeAlerts">648</h3>
+                            <p>Active Alerts</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🔧</div>
+                        <div class="metric-content">
+                            <h3 id="maintenanceEvents">650</h3>
+                            <p>Maintenance Events</p>
+                        </div>
+                    </div>
+                    <div class="metric-card success-card">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-content">
+                            <h3 id="avgEfficiency">92.8%</h3>
+                            <p>Average Efficiency</p>
+                        </div>
+                    </div>
+                    <div class="metric-card success-card">
+                        <div class="metric-icon">⬇️</div>
+                        <div class="metric-content">
+                            <h3 id="downtimeReduction">47.3%</h3>
+                            <p>Downtime Reduction</p>
+                        </div>
+                    </div>
+                    <div class="metric-card success-card">
+                        <div class="metric-icon">💰</div>
+                        <div class="metric-content">
+                            <h3 id="costSavings">34.2%</h3>
+                            <p>Cost Savings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Machine Status Overview -->
+                <section class="machine-status-section">
+                    <h2>Machine Status Overview</h2>
+                    <div class="machines-grid" id="machinesGrid">
+                        <!-- Machine cards will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Real-time Charts Section -->
+                <section class="charts-section">
+                    <h2>Real-time Analytics</h2>
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Temperature Monitoring</h3>
+                                <span class="chart-subtitle">7-day trend analysis</span>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="temperatureChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Failure Probability Prediction</h3>
+                                <span class="chart-subtitle">AI-powered risk assessment</span>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="failureProbabilityChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Equipment Efficiency Trends</h3>
+                                <span class="chart-subtitle">Performance comparison</span>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="efficiencyChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Feature Importance</h3>
+                                <span class="chart-subtitle">Prediction factors analysis</span>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="featureImportanceChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Pressure Over Time</h3>
+                                <span class="chart-subtitle">PSI trends across machines</span>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="pressureChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Vibration Over Time</h3>
+                                <span class="chart-subtitle">Monitoring g-force fluctuations</span>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="vibrationChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Alerts Over Time</h3>
+                                <span class="chart-subtitle">Aggregated alert counts</span>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="alertsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Operating Hours by Machine</h3>
+                                <span class="chart-subtitle">Utilization comparison</span>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="operatingHoursChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Insights Panel -->
+                <section class="ai-insights-section">
+                    <h2>AI Model Insights</h2>
+                    <div class="insights-grid">
+                        <div class="insight-card">
+                            <h3>Model Performance</h3>
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">ROC-AUC Score:</span>
+                                    <span class="metric-value">1.000</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Precision:</span>
+                                    <span class="metric-value">100%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Recall:</span>
+                                    <span class="metric-value">98%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <h3>Recent Predictions</h3>
+                            <div class="predictions-list" id="recentPredictions">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <h3>Next Maintenance Recommendations</h3>
+                            <div class="recommendations-list" id="maintenanceRecommendations">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-spinner"></div>
+            <p>Updating data...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
